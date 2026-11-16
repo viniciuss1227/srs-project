@@ -11,7 +11,8 @@ class Card(Base):
     intervalo = Column(Integer, default=0) 
     facilidade = Column(Float, default=2.5)
     proxima_revisao = Column(DateTime, default=datetime.now)
-    total_revisoes = Column(Integer, default=0) 
+    total_revisoes = Column(Integer, default=0)
+    acertos = Column(Integer, default=0)
     
 
     def calcular_proxima_revisao(self, dificuldade: int):
@@ -25,7 +26,7 @@ class Card(Base):
         elif dificuldade == 2: # GOOD
             self.intervalo = max(1, self.intervalo * 2)
 
-        elif dificuldade == 3: # EASY'
+        elif dificuldade == 3: # EASY
             self.intervalo = max(1, self.intervalo * 3.5)
                  
         self.proxima_revisao = datetime.now() + timedelta(days=int(self.intervalo))
