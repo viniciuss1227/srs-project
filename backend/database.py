@@ -1,13 +1,22 @@
+import os
+from pathlib import Path
+
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-# Banco local simples
-URL_BANCO = "sqlite:///./srs_app.db"
+BASE_DIR = Path(__file__).resolve().parent
+URL_BANCO = os.getenv(
+    "DATABASE_URL",
+    f"sqlite:///{(BASE_DIR / 'srs_app.db').as_posix()}",
+)
 
-engine = create_engine(URL_BANCO, connect_args={"check_same_thread": False})
+connect_args = {"check_same_thread": False} if URL_BANCO.startswith("sqlite") else {}
+engine = create_engine(URL_BANCO, connect_args=connect_args)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
+
+
+class Base(DeclarativeBase):
+    pass
 
 # Função para abrir/fechar o banco automaticamente
 def get_db():
