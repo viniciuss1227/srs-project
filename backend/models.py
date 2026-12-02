@@ -18,16 +18,23 @@ class Card(Base):
     def calcular_proxima_revisao(self, dificuldade: int):
         if dificuldade == 0: # AGAIN
             self.intervalo = 1
-            self.acertos = 0
+            self.facilidade = max(1.3, round(self.facilidade - 0.2, 2))
 
         elif dificuldade == 1: # HARD
-            self.intervalo = max(1, self.intervalo * 1.3)
+            self.intervalo = max(1, round(self.intervalo * 1.3))
+            self.facilidade = max(1.3, round(self.facilidade - 0.15, 2))
 
         elif dificuldade == 2: # GOOD
-            self.intervalo = max(1, self.intervalo * 2)
+            self.intervalo = max(1, round(self.intervalo * self.facilidade))
 
         elif dificuldade == 3: # EASY
-            self.intervalo = max(1, self.intervalo * 3.5)
+            self.intervalo = max(1, round(self.intervalo * self.facilidade * 1.3))
+            self.facilidade = round(self.facilidade + 0.15, 2)
+
+        if dificuldade == 0:
+            self.acertos = 0
+        else:
+            self.acertos += 1
                  
-        self.proxima_revisao = datetime.now() + timedelta(days=int(self.intervalo))
-        self.total_revisoes +=1
+        self.proxima_revisao = datetime.now() + timedelta(days=self.intervalo)
+        self.total_revisoes += 1
