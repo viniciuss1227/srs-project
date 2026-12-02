@@ -69,8 +69,8 @@
 ## 4. Roadmap Oficial (4 Fases — 12 Tickets Atômicos)
 
 ### Fase 1: Saneamento & Integridade do Backend (Prioridade Imediata)
-- [ ] **Ticket #1 (`fix`):** Corrigir caminho absoluto do SQLite em `backend/database.py` usando `pathlib.Path(__file__).resolve().parent` (com fallback para variável de ambiente `DATABASE_URL`) e migrar `Base` para `DeclarativeBase` (SQLAlchemy 2.0).
-- [ ] **Ticket #2 (`fix`):** Corrigir `calcular_proxima_revisao()` em `backend/models.py`: garantir arredondamento inteiro explícito (`round`), incrementar `self.acertos += 1` quando `dificuldade >= 1`, e ajustar dinamicamente `self.facilidade` (mínimo `1.3`).
+- [x] **Ticket #1 (`fix`):** Corrigir caminho absoluto do SQLite em `backend/database.py` usando `pathlib.Path(__file__).resolve().parent` (com fallback para variável de ambiente `DATABASE_URL`) e migrar `Base` para `DeclarativeBase` (SQLAlchemy 2.0).
+- [x] **Ticket #2 (`fix`):** Corrigir `calcular_proxima_revisao()` em `backend/models.py`: garantir arredondamento inteiro explícito (`round`), incrementar `self.acertos += 1` quando `dificuldade >= 1`, e ajustar dinamicamente `self.facilidade` (mínimo `1.3`).
 - [ ] **Ticket #3 (`feat`):** Criar `backend/schemas.py` com Pydantic v2 (`CardCreate` bloqueando strings vazias/espaços, `CardUpdate`, `CardReview` restrito a `Literal[0, 1, 2, 3]`, e `CardResponse` com `ConfigDict(from_attributes=True)`) e tipar todas as rotas em `backend/main.py`.
 - [ ] **Ticket #4 (`feat`):** Implementar endpoints `PUT /cards/{card_id}` e `DELETE /cards/{card_id}` (status `204 No Content`) em `backend/main.py` com tratamento padronizado de `404 Not Found`.
 
